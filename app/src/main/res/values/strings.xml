@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">D-Link Admin</string>
+    <string name="router_url">http://192.168.0.1</string>
+    <string name="open_admin">Open router admin</string>
+    <string name="status_hint">Connect to your router Wi-Fi, then tap below.</string>
+</resources>

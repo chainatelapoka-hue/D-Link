@@ -5,6 +5,7 @@
 
     <application
         android:allowBackup="true"
+        android:usesCleartextTraffic="true"
         android:label="D-Link Admin"
         android:supportsRtl="true"
         android:theme="@style/Theme.DLink">

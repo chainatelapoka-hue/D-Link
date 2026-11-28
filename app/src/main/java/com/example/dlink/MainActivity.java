@@ -56,10 +56,11 @@ public class MainActivity extends AppCompatActivity {
         final String user = store.user();
         final String pass = store.password();
         if (pass.isEmpty()) {
-            statusText.setText("আগে পাসওয়ার্ড সেভ করুন");
+            statusText.setText("পাসওয়ার্ড সেভ নেই। পাসওয়ার্ড আবার দিয়ে সেভ করুন।");
             return;
         }
-        statusText.setText("লগইন হচ্ছে...");
+        statusText.setText("লগইন হচ্ছে... (" + host + ")");
+        resultText.setText("");
         io.execute(() -> {
             String out;
             try {
@@ -72,8 +73,8 @@ public class MainActivity extends AppCompatActivity {
                     for (String[] r : rows) sb.append(r[0]).append(": ").append(r[1]).append('\n');
                     out = sb.length() == 0 ? "কোনো তথ্য পাওয়া যায়নি" : sb.toString();
                 }
-            } catch (Exception e) {
-                out = "সংযোগ ব্যর্থ: " + e.getMessage();
+            } catch (Throwable e) {
+                out = "সংযোগ ব্যর্থ: " + e.getClass().getSimpleName() + " - " + e.getMessage();
             }
             final String result = out;
             ui.post(() -> {
